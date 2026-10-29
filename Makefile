@@ -6,7 +6,9 @@ CFLAGS = -Wall -O2 -fPIC \
 	-I. \
 	-IPSO/include \
 	-IDIC/include \
-	-Itools/interpolation/include
+	-Itools/interpolation/include \
+	-IPSO/tool/math/include \
+	-IPSO/tool/interp/include
 
 LDFLAGS = -lm -shared -Wl,--export-all-symbols      # link params
 
@@ -22,17 +24,16 @@ TARGET_ICGN          =      build/$(OUTPUT_ICGN)
 
 # define all source (find .c)
 SRCS_PSO             =      $(wildcard PSO/core/*.c) \
-                            $(wildcard PSO/core/cost_function/*.c) \
-                            $(wildcard PSO/factory/*.c) \
-                            $(wildcard PSO/system/*.c) \
+							$(wildcard DIC/cost_function/*.c) \
+							$(wildcard DIC/*.c) \
 							$(wildcard PSO/tool/*.c) \
-                            $(wildcard PSO/tool/math/*.c) \
+							$(wildcard PSO/tool/math/*.c) \
 							$(wildcard PSO/tool/interp/*.c)
 
-HEADERS_PSO          =      $(wildcard PSO/include/*.h) \
-							$(wildcard PSO/include/cost_function/*.h) \
-                            $(wildcard DIC/include/*.h) \
-                            $(wildcard tools/interpolation/include/*.h)
+HEADERS_PSO          =      $(wildcard include/*.h) \
+							$(wildcard DIC/include/*.h) \
+							$(wildcard tool/math/include/*.h) \
+							$(wildcard tool/interp/include/*.h)
 
 SRCS_INTERP          =      $(wildcard tools/interpolation/src/cubic_interp.c)
 HEADERS_INTERP       =      $(wildcard tools/interpolation/include/*.h)
