@@ -6,43 +6,55 @@ CFLAGS = -Wall -O2 -fPIC \
 	-I. \
 	-IPSO/include \
 	-IDIC/include \
-	-Itools/interpolation/include \
-	-IPSO/tool/math/include \
-	-IPSO/tool/interp/include
+	-Itools/interp/include \
+	-Itools/math/include
 
-LDFLAGS = -lm -shared -Wl,--export-all-symbols      # link params
+LDFLAGS = -lm -shared -Wl,--export-all-symbols      # link params0
 
 BUILD_DIR            =      build
 
-OUTPUT_PSO           =      PSO.dll
+OUTPUT_DIC_PSO       =      dic_pso.dll
 OUTPUT_INTERP        =      cubic_interp.dll
 OUTPUT_ICGN          =      ICGN.dll
 
-TARGET_PSO           =      build/$(OUTPUT_PSO)
+TARGET_PSO           =      build/$(OUTPUT_DIC_PSO)
 TARGET_INTERP        =      build/$(OUTPUT_INTERP)
 TARGET_ICGN          =      build/$(OUTPUT_ICGN)
 
-# define all source (find .c)
-SRCS_PSO             =      $(wildcard PSO/core/*.c) \
-							$(wildcard DIC/cost_function/*.c) \
+HEADERS_PSO_CORE     =      $(wildcard PSO/include/*.h) \
+							$(wildcard tool/math/include/*.h) \
+							$(wildcard tool/interp/include/*.h)
+
+PSO_CORE_SRCS        =      $(wildcard PSO/core/*.c) \
+							$(wildcard PSO/tool/*.c) \
+							$(wildcard PSO/tool/math/*.c) \
+							$(wildcard PSO/tool/interp/*.c)
+
+HEADERS_DIC_PSO      =      $(wildcard DIC/include/*.h) \
+							$(wildcard PSO/tool/math/include/*.h) \
+							$(wildcard PSO/tool/interp/include/*.h)
+
+DIC_PSO_SRCS         =      $(wildcard DIC/cost_function/*.c) \
+							$(wildcard DIC/*.c) \
+							$(wildcard PSO/core/*.c) \
+							$(wildcard PSO/tool/*.c) \
+							$(wildcard PSO/tool/math/*.c) \
+							$(wildcard PSO/tool/interp/*.c)
+
+DIC_ICGN_SRCS        =      $(wildcard DIC/cost_function/*.c) \
 							$(wildcard DIC/*.c) \
 							$(wildcard PSO/tool/*.c) \
 							$(wildcard PSO/tool/math/*.c) \
 							$(wildcard PSO/tool/interp/*.c)
 
-HEADERS_PSO          =      $(wildcard include/*.h) \
-							$(wildcard DIC/include/*.h) \
-							$(wildcard tool/math/include/*.h) \
-							$(wildcard tool/interp/include/*.h)
-
-SRCS_INTERP          =      $(wildcard tools/interpolation/src/cubic_interp.c)
-HEADERS_INTERP       =      $(wildcard tools/interpolation/include/*.h)
+SRCS_INTERP          =      $(wildcard tools/interp/src/cubic_interp.c)
+HEADERS_INTERP       =      $(wildcard tools/interp/include/*.h)
 SRCS_ICGN            =      $(wildcard DIC/ICGN_subset_warping.c)
 HEADERS_ICGN         =      $(wildcard DIC/include/*.h)
 
 .PHONY: check
 check:
-	@echo $(SRCS_PSO)
+	@echo $(PSO_CORE_SRCS)
 
 .PHONY: prepare
 prepare:
@@ -51,8 +63,8 @@ prepare:
 .PHONY: all
 all: prepare $(TARGET_PSO) $(TARGET_INTERP) $(TARGET_ICGN)
 
-$(TARGET_PSO): $(SRCS_PSO) $(HEADERS_PSO)
-	$(CC) $(CFLAGS) $(SRCS_PSO) -o $(TARGET_PSO) $(LDFLAGS)
+$(TARGET_PSO): $(DIC_PSO_SRCS) $(HEADERS_PSO_CORE) $(HEADERS_DIC_PSO)
+	$(CC) $(CFLAGS) $(DIC_PSO_SRCS) -o $(TARGET_PSO) $(LDFLAGS)
 
 $(TARGET_INTERP): $(SRCS_INTERP) $(HEADERS_INTERP)
 	$(CC) $(CFLAGS) $(SRCS_INTERP) -o $(TARGET_INTERP) $(LDFLAGS)
