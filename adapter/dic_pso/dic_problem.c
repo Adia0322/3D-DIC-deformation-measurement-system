@@ -6,6 +6,7 @@
 
 int dic_problem_create(const struct dic_input_data *input, dic_cost_type type, struct optim_problem *out) {
     if (!input || !out) return DIC_FAILURE;
+    *out = (struct optim_problem){0};
     double *dim_array_upper = malloc(sizeof(double) * DIC_DIMENSION);
     double *dim_array_lower = malloc(sizeof(double) * DIC_DIMENSION);
 
@@ -57,7 +58,7 @@ int dic_problem_create(const struct dic_input_data *input, dic_cost_type type, s
 fail:
     free(dim_array_upper);
     free(dim_array_lower);
-    out->destroy(out->data);
+    if (out->destroy && out->data) out->destroy(out->data);
     *out = (struct optim_problem){0};
     return DIC_FAILURE;
 }
