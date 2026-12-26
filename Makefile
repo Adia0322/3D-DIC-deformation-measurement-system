@@ -22,8 +22,8 @@ TARGET_INTERP        =      build/$(OUTPUT_INTERP)
 TARGET_ICGN          =      build/$(OUTPUT_ICGN)
 
 HEADERS_PSO_CORE     =      $(wildcard PSO/include/*.h) \
-							$(wildcard tool/math/include/*.h) \
-							$(wildcard tool/interp/include/*.h)
+							$(wildcard tools/math/include/*.h) \
+							$(wildcard tools/interp/include/*.h)
 
 PSO_CORE_SRCS        =      $(wildcard PSO/core/*.c) \
 							$(wildcard PSO/tool/*.c) \

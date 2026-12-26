@@ -2,8 +2,8 @@ from enum import IntEnum
 import numpy as np
 import config.user as CF_user
 import DIC.common as dic_common
-import DIC.algo.coarse_PSO as coarse_PSO
-import DIC.algo.fine_ICGN as fine_ICGN
+import DIC.algo.coarse_pso as coarse_pso
+import DIC.algo.fine_icgn as fine_icgn
 
 from copy import deepcopy
 from config.dic import (
@@ -101,10 +101,10 @@ def get_ref_sub(session, C1_B_x, C1_B_y):
     )
 
 def run_DIC_coarse(session, dic_config):
-    return coarse_PSO.run_PSO(dic_config, session.lib.PSO, session.pso_proc)
+    return coarse_pso.run_PSO(dic_config, session.lib.PSO, session.pso_proc)
 
 def run_DIC_fine(session, dic_config, local_coarse_x, local_coarse_y):
-    return fine_ICGN.run_fine_ICGN(dic_config, session.lib.ICGN, session.icgn_proc_1B2B, local_coarse_x, local_coarse_y)
+    return fine_icgn.run_fine_icgn(dic_config, session.lib.ICGN, session.icgn_proc_1B2B, local_coarse_x, local_coarse_y)
 
 def run_dic_1B2B(session, row, col):
     C1_B_y, C1_B_x                      = session.dic_buf.C1B_points[row][col]

@@ -33,7 +33,7 @@ def inverse_warp_func(delta_P):
        return warp_inc_function_inv     
 
 # @profile
-def run_fine_ICGN(dic_config: DIC_config, lib_ICGN, ICGN_proc, coarse_dis_x, coarse_dis_y):
+def run_fine_icgn(dic_config: DIC_config, lib_ICGN, ICGN_proc, coarse_dis_x, coarse_dis_y):
        img_ref                                   = dic_config.dic_image.ref
        img_cur                                   = dic_config.dic_image.cur
        img_ref_x                                 = dic_config.img_ref_pt.pt_x
