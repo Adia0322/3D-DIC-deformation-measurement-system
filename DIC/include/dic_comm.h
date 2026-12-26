@@ -3,12 +3,26 @@
 
 #include <stdint.h>
 #include <stdlib.h>
-#include "pso_comm.h"
+// #include "pso_comm.h"
 
 #define DIC_DIMENSION 2
-#define DIC_FAILURE                 -1
-#define DIC_SUCCESS                 0
 #define DIC_SEARCH_BORDER_SCALE     0.05
+
+#define DIC_FAILURE              				-1
+#define DIC_SUCCESS               				0
+// #define SYS_DBG_EN                				1
+#define ERR_MSG_EN				  				1
+
+#if defined(SYS_DBG_EN)
+#define DIC_DBG_MSG               MSG_PRT
+#else
+#define DIC_DBG_MSG(format, args...)	do {} while (0) // erase: DBG_MSG(<all things you input>)
+#endif
+
+#define MSG_PRT(format, ...)	printf("[%s][%d]"format, __func__, __LINE__, ##__VA_ARGS__)
+
+#define DIC_SQUARE(x) ((x)*(x))
+#define DIC_MEAN(x,y) ((x)/((y)*(y)))
 
 typedef enum {
     cost_func_zncc,
@@ -96,8 +110,5 @@ double ssd_cost_function(void *priv, const double *position);
 int ssd_cleanup(void *priv);
 struct dic_zncc_context *zncc_ctx_create(const struct dic_input_data *input);
 struct dic_ssd_context *ssd_ctx_create(const struct dic_input_data *input);
-
-extern struct pso_cost_func_ops zncc_ops;
-extern struct pso_cost_func_ops ssd_ops;
 
 #endif

@@ -1,10 +1,7 @@
 #include <stdlib.h>
 #include <math.h>
-#include <pso_math.h>
 #include "dic_comm.h"
-#include "pso_comm.h"
 #include "interp.h"
-#include "optim_problem.h"
 
 double inline get_subset_mean(const dic_subset_info *subset) {
 	if (!subset) return NAN;
@@ -27,7 +24,7 @@ void zncc_precompute_ref_sum_den(struct dic_zncc_context *zncc_ctx) {
 		for (int col = 0; col < subset_side_len; col++) {
 			double mean_substrat_ref_subset = ((ref_subset_data[row * subset_side_len + col]) - ref_subset_mean);
 			ref_subset_zero_mean[row * subset_side_len + col] = mean_substrat_ref_subset;
-			ref_sum_den += SQUARE(mean_substrat_ref_subset);
+			ref_sum_den += DIC_SQUARE(mean_substrat_ref_subset);
 		}
 	}
 	zncc_ctx->ref_subset_info.ref_sum_den = ref_sum_den;
@@ -97,7 +94,7 @@ struct dic_zncc_context *zncc_ctx_create(const struct dic_input_data *input) {
 	if (!input) return NULL;
 	struct dic_zncc_context *ctx = malloc(sizeof(struct dic_zncc_context));
 	if (!ctx) {
-		DBG_MSG("Malloc dic_zncc_context failed!!\n");
+		DIC_DBG_MSG("Malloc dic_zncc_context failed!!\n");
 		return NULL;
 	}
 	*ctx = (struct dic_zncc_context){0};
@@ -113,8 +110,8 @@ struct dic_zncc_context *zncc_ctx_create(const struct dic_input_data *input) {
 	ctx->cur_subset_info.side_len 		    = input->subset_side_len;
 
 	ctx->cur_subset_info.subset_data 	    = NULL; // calculate in runtime		
-	ctx->ref_subset_info.total_pixels 	    = SQUARE(ctx->ref_subset_info.side_len);
-	ctx->cur_subset_info.total_pixels 	    = SQUARE(ctx->cur_subset_info.side_len);
+	ctx->ref_subset_info.total_pixels 	    = DIC_SQUARE(ctx->ref_subset_info.side_len);
+	ctx->cur_subset_info.total_pixels 	    = DIC_SQUARE(ctx->cur_subset_info.side_len);
 	ctx->margin							    = interp_safe_margin();
 
 	zncc_init(ctx);
@@ -122,7 +119,7 @@ struct dic_zncc_context *zncc_ctx_create(const struct dic_input_data *input) {
 }
 
 int zncc_alloc_buffers(struct dic_zncc_context *zncc_ctx) {
-	int subset_memory_size = SQUARE(zncc_ctx->cur_subset_info.side_len) * sizeof(double);
+	int subset_memory_size = DIC_SQUARE(zncc_ctx->cur_subset_info.side_len) * sizeof(double);
 	zncc_ctx->cur_subset_info.subset_data 	= malloc(subset_memory_size);
 	zncc_ctx->ref_subset_info.subset_data 	= malloc(subset_memory_size);
 	zncc_ctx->temp_subset 				  	= malloc(subset_memory_size);
@@ -136,7 +133,7 @@ int zncc_alloc_buffers(struct dic_zncc_context *zncc_ctx) {
 	return 0;
 
 error_free_buffers:
-	DBG_MSG("Malloc subset_data failed!!\n");
+	DIC_DBG_MSG("Malloc subset_data failed!!\n");
 	free(zncc_ctx->cur_subset_info.subset_data);
 	free(zncc_ctx->ref_subset_info.subset_data);
 	free(zncc_ctx->temp_subset);
@@ -148,19 +145,13 @@ error_free_buffers:
 	return -1;
 }
 
-struct pso_cost_func_ops zncc_ops = {
-	.init			= zncc_init,
-    .cost_function  = zncc_cost_function,
-	.cleanup		= zncc_cleanup
-};
-
 int zncc_init(void *priv) {
-	DBG_MSG("zncc_init\n");
+	DIC_DBG_MSG("zncc_init\n");
 	if (!priv) return -1;
 	struct dic_zncc_context *ctx = priv;
 
 	if (zncc_alloc_buffers(ctx) != 0) {
-		DBG_MSG("Allocating memory failed!!\n");
+		DIC_DBG_MSG("Allocating memory failed!!\n");
 		return -1;
 	}
 	zncc_get_ref_subset_data(ctx);
@@ -169,7 +160,7 @@ int zncc_init(void *priv) {
 }
 
 double zncc_cost_function(void *priv, const double *position) {
-	// DBG_MSG("zncc_cost_function\n");
+	// DIC_DBG_MSG("zncc_cost_function\n");
 	if (priv == NULL || position == NULL) return NAN;
 	struct dic_zncc_context *zncc_ctx	= priv;
 	double rel_pso_pt_y 				= position[0]; 	// Pi_x, Pi_y relative corrected coordinate
@@ -188,17 +179,17 @@ double zncc_cost_function(void *priv, const double *position) {
 	int margin							= zncc_ctx->margin;
 
 	if ((img_pso_pt_y_shift + subset_side_len + margin) > img_height || (img_pso_pt_y_shift + margin) < 0) {
-		DBG_MSG("shifted PSO particle image pos_y out of bound!\n");
-		DBG_MSG("img_pso_pt_y_shift: %.2f\n", img_pso_pt_y_shift);
+		DIC_DBG_MSG("shifted PSO particle image pos_y out of bound!\n");
+		DIC_DBG_MSG("img_pso_pt_y_shift: %.2f\n", img_pso_pt_y_shift);
 		return NAN; // result range: -1 ~ +1
 	} else if ((img_pso_pt_x_shift + subset_side_len + margin) > img_width || (img_pso_pt_x_shift + margin) < 0) {
-		DBG_MSG("shifted PSO particle image pos_x out of bound!\n");
-		DBG_MSG("img_pso_pt_x_shift: %.2f\n", img_pso_pt_x_shift);
+		DIC_DBG_MSG("shifted PSO particle image pos_x out of bound!\n");
+		DIC_DBG_MSG("img_pso_pt_x_shift: %.2f\n", img_pso_pt_x_shift);
 		return NAN; // result range: -1 ~ +1
 	}
 	
 	if (!ref_subset_data) {
-		DBG_MSG("Error: ref_subset_data is NULL!\n");
+		DIC_DBG_MSG("Error: ref_subset_data is NULL!\n");
 		return NAN;
 	}
 
@@ -231,9 +222,9 @@ double zncc_cost_function(void *priv, const double *position) {
 }
 
 int zncc_cleanup(void *priv) {
-	DBG_MSG("zncc_cleanup\n");
+	DIC_DBG_MSG("zncc_cleanup\n");
 	if (priv == NULL) {
-		DBG_MSG("zncc_cleanup: priv == NULL\n");
+		DIC_DBG_MSG("zncc_cleanup: priv == NULL\n");
 		return -1;
 	}
 	struct dic_zncc_context *ctx = priv;
@@ -243,7 +234,7 @@ int zncc_cleanup(void *priv) {
     free(ctx->ref_subset_zero_mean);
     free(ctx);
 
-    DBG_MSG("zncc_cleanup: Resources released\n");
+    DIC_DBG_MSG("zncc_cleanup: Resources released\n");
 	return 0;
 }
 

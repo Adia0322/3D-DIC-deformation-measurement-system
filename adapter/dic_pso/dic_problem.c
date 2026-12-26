@@ -44,12 +44,12 @@ int dic_problem_create(const struct dic_input_data *input, dic_cost_type type, s
             break;
 
         default:
-            DBG_MSG("[ERROR] Not supported type!\n");
+            DIC_DBG_MSG("[ERROR] Not supported type!\n");
             goto fail;
     }
 
     if (!out->data) {
-        DBG_MSG("[ERROR] out->data malloc failed!\n");
+        DIC_DBG_MSG("[ERROR] out->data malloc failed!\n");
         goto fail;
     }
     return DIC_SUCCESS;

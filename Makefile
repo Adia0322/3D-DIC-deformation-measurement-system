@@ -6,6 +6,7 @@ CFLAGS = -Wall -O2 -fPIC \
 	-I. \
 	-IPSO/include \
 	-IDIC/include \
+	-Iadapter/dic_pso/include \
 	-Itools/interp/include \
 	-Itools/math/include
 
@@ -31,21 +32,19 @@ PSO_CORE_SRCS        =      $(wildcard PSO/core/*.c) \
 							$(wildcard PSO/tool/interp/*.c)
 
 HEADERS_DIC_PSO      =      $(wildcard DIC/include/*.h) \
+							$(wildcard adapter/dic_pso/include/*.h) \
 							$(wildcard PSO/tool/math/include/*.h) \
 							$(wildcard PSO/tool/interp/include/*.h)
 
-DIC_PSO_SRCS         =      $(wildcard DIC/cost_function/*.c) \
-							$(wildcard DIC/*.c) \
-							$(wildcard PSO/core/*.c) \
-							$(wildcard PSO/tool/*.c) \
-							$(wildcard PSO/tool/math/*.c) \
-							$(wildcard PSO/tool/interp/*.c)
+DIC_SRCS             =      $(wildcard DIC/cost_function/*.c) \
+							tools/interp/src/bilinear.c
 
-DIC_ICGN_SRCS        =      $(wildcard DIC/cost_function/*.c) \
-							$(wildcard DIC/*.c) \
-							$(wildcard PSO/tool/*.c) \
-							$(wildcard PSO/tool/math/*.c) \
-							$(wildcard PSO/tool/interp/*.c)
+PSO_SRCS             =      $(wildcard PSO/core/*.c) \
+							$(wildcard PSO/tool/math/*.c)
+
+ADAPTER_SRCS         =      $(wildcard adapter/dic_pso/*.c)
+						
+DIC_PSO_SRCS         =      $(DIC_SRCS) $(PSO_SRCS) $(ADAPTER_SRCS)
 
 SRCS_INTERP          =      $(wildcard tools/interp/src/cubic_interp.c)
 HEADERS_INTERP       =      $(wildcard tools/interp/include/*.h)
