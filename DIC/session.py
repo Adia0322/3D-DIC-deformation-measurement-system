@@ -5,7 +5,7 @@ import config.base as CF
 import config.user as CF_user
 import ctypes
 from ctypes import cdll, c_int, c_double, POINTER
-import camera_calibration.image_calibration as img_cal
+import tools.vision.camera_calibration.image_calibration as img_cal
 from tools.vision.src.processor import rotate_image, check_file_path, run_Gaussian_blur
 
 class DIC_user_config:

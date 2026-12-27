@@ -6,6 +6,7 @@ bak/
 build/
 image/
 
+!requirements.txt
 *.pyc
 *.dll
 *.xml
