@@ -2,7 +2,7 @@ from enum import IntEnum
 import numpy as np
 import config.user as CF_user
 import DIC.common as dic_common
-import DIC.algo.coarse_pso as coarse_pso
+import DIC.algo.coarse_search as coarse_search
 import DIC.algo.fine_icgn as fine_icgn
 
 from copy import deepcopy
@@ -101,7 +101,7 @@ def get_ref_sub(session, C1_B_x, C1_B_y):
     )
 
 def run_DIC_coarse(session, dic_config):
-    return coarse_pso.run_PSO(dic_config, session.lib.PSO, session.pso_proc)
+    return coarse_search.run_PSO(dic_config, session.lib.PSO, session.pso_proc)
 
 def run_DIC_fine(session, dic_config, local_coarse_x, local_coarse_y):
     return fine_icgn.run_fine_icgn(dic_config, session.lib.ICGN, session.icgn_proc_1B2B, local_coarse_x, local_coarse_y)
