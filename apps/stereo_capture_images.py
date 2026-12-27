@@ -3,11 +3,10 @@ import cv2 as cv
 import config.base as CF
 import config.user as CF_user
 from tools.vision.src.processor import rotate_image
-from tools.vision.src.processor import click_event
 
 cam_index_left = 1
 cam_index_right = 0
-img_cnt = 1   # 相片編號
+img_cnt = 1   # img index
 
 print("\n Stereo_DIC_PSO_ICGN ")
 
@@ -45,7 +44,6 @@ cv.namedWindow("frame right", cv.WINDOW_NORMAL)
 row_c1 = -10
 col_c1 = -10
 
-cv.setMouseCallback('frame left', click_event)
 while(cap_right.isOpened() and cap_left.isOpened()):
     succes_left, frame_left0 = cap_left.read()
     succes_right, frame_right0 = cap_right.read()

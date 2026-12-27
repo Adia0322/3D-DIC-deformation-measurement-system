@@ -76,7 +76,7 @@ clean:
 
 .PHONY: capture_cal
 capture_cal:
-	python -m apps.stereo_capture_images
+	python -m apps.stereo_capture_cal_images
 
 .PHONY: calibrate
 calibrate:
