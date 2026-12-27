@@ -1,8 +1,11 @@
 #include "optim_problem.h"
 #include "dic_problem.h"
-#include "pso_math.h"
 #include <stdint.h>
 #include <stdlib.h>
+
+int dic_make_odd(int value) {
+    return (value % 2 == 0) ? value + 1 : value;
+}
 
 int dic_problem_create(const struct dic_input_data *input, dic_cost_type type, struct optim_problem *out) {
     if (!input || !out) return DIC_FAILURE;
@@ -12,7 +15,7 @@ int dic_problem_create(const struct dic_input_data *input, dic_cost_type type, s
 
     if (!dim_array_upper || !dim_array_lower) goto fail;
 
-    int border_len = make_odd(input->height * DIC_SEARCH_BORDER_SCALE );
+    int border_len = dic_make_odd(input->height * DIC_SEARCH_BORDER_SCALE );
     double half = (border_len - 1)/2.0;
     for (uint8_t idx=0; idx < DIC_DIMENSION; idx++) {
         dim_array_lower[idx] = -half;

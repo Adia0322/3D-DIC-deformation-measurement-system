@@ -15,7 +15,6 @@ struct optimizer_result {
 };
 
 struct optimizer_config { int population; };
-struct optimizer_result { double position[OPTIM_MAX_DIM]; double value; };
 // typedef int (*optimizer_fn)(struct optim_problem *, const struct optimizer_config *, struct optimizer_result *);
 int optimizer_run(optimizer_type type, struct optim_problem *problem,
                   const struct optimizer_config *cfg, struct optimizer_result *result);

@@ -9,7 +9,7 @@ CFLAGS = -Wall -O2 -fPIC \
 	-IDIC/include \
 	-Iadapter/dic/include \
 	-Itools/interp/include \
-	-Itools/math/include
+	-IPSO/tool/math/include
 
 LDFLAGS = -lm -shared -Wl,--export-all-symbols      # link params0
 
@@ -22,15 +22,6 @@ OUTPUT_ICGN          	=	ICGN.dll
 TARGET_COARSE           =	build/$(OUTPUT_COARSE)
 TARGET_INTERP        	=	build/$(OUTPUT_INTERP)
 TARGET_ICGN          	=	build/$(OUTPUT_ICGN)
-
-H_PSO_CORE     			=	$(wildcard PSO/include/*.h) \
-							$(wildcard tools/math/include/*.h) \
-							$(wildcard tools/interp/include/*.h)
-
-SRCS_PSO_CORE        	=	$(wildcard PSO/core/*.c) \
-							$(wildcard PSO/tool/*.c) \
-							$(wildcard PSO/tool/math/*.c) \
-							$(wildcard PSO/tool/interp/*.c)
 
 SRCS_ADAPTER         	=	$(wildcard adapter/dic/*.c)
 
@@ -49,19 +40,15 @@ H_OPTIMIZER	 			=      $(wildcard optimizer/include/*.h)
 SRCS_COARSE_PSO      	=      $(SRCS_DIC) $(SRCS_PSO) $(SRCS_ADAPTER) $(SRCS_OPTIMIZER)
 H_COARSE_PSO	 	 	=      $(wildcard optimizer/include/*.h) \
 							$(wildcard PSO/include/*.h) \
-							$(wildcard tools/math/include/*.h) \
+							$(wildcard PSO/math/include/*.h) \
 							$(wildcard tools/interp/include/*.h) \
 							$(wildcard DIC/include/*.h) \
 							$(wildcard adapter/dic/include/*.h)
 
 SRCS_INTERP          	=      $(wildcard tools/interp/src/cubic_interp.c)
 H_INTERP       			=      $(wildcard tools/interp/include/*.h)
-SRCS_ICGN            	=      $(wildcard DIC/ICGN_subset_warping.c)
+SRCS_ICGN            	=      $(wildcard DIC/icgn_subset_warping.c)
 H_ICGN         			=      $(wildcard DIC/include/*.h)
-
-.PHONY: check
-check:
-	@echo $(SRCS_PSO_CORE)
 
 .PHONY: prepare
 prepare:
