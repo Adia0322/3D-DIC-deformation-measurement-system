@@ -98,7 +98,7 @@ def get_ref_sub(session, C1_B_x, C1_B_y):
         np.array((C1_B_x, C1_B_y), dtype=np.float64),
         session.lib.ICGN,
         warp_coef=None
-    )
+    ).copy()
 
 def run_DIC_coarse(session, dic_config):
     return coarse_search.run_PSO(dic_config, session.lib.PSO, session.pso_proc)
